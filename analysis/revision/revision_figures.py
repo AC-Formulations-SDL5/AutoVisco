@@ -802,9 +802,9 @@ def figure7():
     letter(ax, "B")
 
     ax = axB
-    methods = [("Liquid-handling dispense-rate proxy [42]", 1.5, 12, "single μ (Newtonian)", "6.5%"),
-               ("Liquid handling + non-Newtonian extension [43]", 0.02, 20, "single apparent μ", "≈8%"),
-               ("Inverted-vial video + ML [45]", 0.01, 1000, "single μ", "15–25%"),
+    methods = [("Liquid-handling dispense-rate proxy [35]", 1.5, 12, "single μ (Newtonian)", "6.5%"),
+               ("Liquid handling + non-Newtonian extension [36]", 0.02, 20, "single apparent μ", "≈8%"),
+               ("Inverted-vial video + ML [38]", 0.01, 1000, "single μ", "15–25%"),
                ("This work", 1, 125, "n, K over window + flag", "10%†")]
     ax.axvspan(1, 100, color="#EEF3FC", lw=0, zorder=0)
     ax.text(10, len(methods) - 0.45, "high-viscosity regime", ha="center", va="bottom", fontsize=6.5, color="#5A7BB5")
