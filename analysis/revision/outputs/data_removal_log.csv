@@ -1,0 +1,9 @@
+file,rows,instrument_flag_rows,zero_or_negative,below_10pct,above_100pct,rows_kept
+silicone.csv,1487,0,0,0,0,1487
+peg2.csv,4034,0,0,0,0,4034
+sepineo2.csv,2044,0,0,0,0,2044
+solagum2.csv,1754,0,0,0,0,1754
+carbopol.csv,832,0,0,0,0,832
+syy.csv,91,0,0,0,0,91
+sekisui_b41.csv,63,0,0,0,0,63
+hy500.csv,21,0,0,0,0,21

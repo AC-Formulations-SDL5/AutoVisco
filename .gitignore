@@ -16,3 +16,4 @@ results/
 analysis/outputs/*
 !analysis/outputs/.gitkeep
 figures/*.svg
+analysis/revision/figures/

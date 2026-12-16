@@ -26,21 +26,21 @@
 ## Why AutoVisco
 
 Self-driving laboratories can already *decide* which formulation to make next. What they usually cannot do is
-**measure how a viscous formulation flows** without a person at the bench. Automated viscometry today mostly
-repurposes pipetting robots or cameras as proxies, and every one of them returns a **single, Newtonian viscosity
+**measure how a viscous formulation flows** without a person at the bench. For viscosity, automation has mostly
+repurposed liquid-handling robots or cameras as proxies, and each returns a **single, largely Newtonian viscosity
 value**. Shear-thinning and structure-forming formulations, the ones that matter for coatings, adhesives,
-personal care, and polymer processing, stay invisible to the optimizer.
+personal care, and polymer processing, then look alike to the optimizer.
 
-AutoVisco closes that gap. Instead of chasing micrometre-precise gap setting, it treats the spindle's **descent**
-as the signal and lets physics decode it.
+AutoVisco addresses that gap. Instead of setting an absolute gap, it records torque while the spindle **descends**
+into the sample at several speeds, and uses lubrication theory to turn the record into rheology.
 
 <table>
 <tr>
-<td align="center"><h3>3.4%</h3>mean absolute error on Newtonian standards</td>
-<td align="center"><h3>95.7%</h3>of calibration samples within ±10%</td>
-<td align="center"><h3>n = 1.00 → 0.39</h3>Newtonian to strongly shear-thinning</td>
-<td align="center"><h3>4.7×</h3>faster than the manual workflow</td>
-<td align="center"><h3>&lt; 20 min</h3>hands-on time for 18 samples</td>
+<td align="center"><h3>5.8%</h3>mean absolute error on 23 silicone standards, 1–125 Pa·s (leave-one-oil-out)</td>
+<td align="center"><h3>10.4%</h3>mean absolute error on 74 fully unattended descents</td>
+<td align="center"><h3>n = 0.16–0.84</h3>flow index across five non-Newtonian families</td>
+<td align="center"><h3>54</h3>PEO formulations measured without an operator</td>
+<td align="center"><h3>≈ 20 min</h3>hands-on time for an 18-sample run</td>
 </tr>
 </table>
 
@@ -63,71 +63,94 @@ regularized hyperbola
 
 $$D(h) = \frac{A}{h + h_c} + B$$
 
-where $A$ carries the viscosity and $h_c$ absorbs backlash, compliance, and gap-zero uncertainty, so the
-absolute gap never has to be known.
+where $A$ carries the viscosity of a Newtonian sample and $h_c$ absorbs non-ideal geometry and gap-zero
+uncertainty.
 
-**Then rheology.** Repeating the descent at several speeds turns $A(\dot\gamma)$ into a flow curve
-$\tau = K\dot\gamma^{\,n}$ and a rheological class.
+**Then rheology.** For a power-law fluid, $\tau = K\dot\gamma^{\,n}$, torque at any fixed height scales exactly
+as $\Omega^n$. The flow index $n$ therefore needs neither the gap zero nor the silicone calibration, and $K$
+comes from the stress at the endpoint of the descent.
+
+**And a validity check.** If torque hardly responds to the gap, the sample is slipping or yielding, and the run is
+flagged.
 
 </td>
 </tr>
 </table>
 
-### One descent, three signatures
+<img src="docs/assets/physics.png" alt="Cone-plate gap and local shear rate; velocity profiles for viscous flow, wall slip and a yielded plug; torque versus speed at fixed heights" width="100%">
 
-Torque, rotational drag, and viscosity recorded during a descent separate cleanly by viscosity, which is the
-observation the whole platform is built on.
+### Where the idea came from
 
-<img src="docs/assets/descent_signatures.png" alt="Torque, drag and viscosity signatures versus height for three silicone oils" width="100%">
+In manual descents of three silicone oils spanning a 60-fold viscosity range, drag normalized at contact falls on
+one curve that matches the ideal cone–plate prediction without fitted parameters. The shape of a descent carries
+the gap physics, and its amplitude carries the viscosity.
+
+<img src="docs/assets/descent.png" alt="Manual protocol, torque versus height for three silicone oils, collapse onto the cone-plate prediction, and error of a single-gap reading" width="100%">
 
 ### Closed-loop operation
 
-Calibration, incremental Z-descent, physics-constrained hit-point detection, viscosity evaluation, and
-concurrent washing run as one operator-free loop.
+Calibration, incremental descent, contact detection, viscosity evaluation, and concurrent washing run as one
+operator-free loop.
 
 <img src="docs/assets/workflow.png" alt="Closed-loop workflow of the platform" width="100%">
 
-### One inference chain for every chemistry
+### One inference chain for every material
 
-The same pipeline, with constants $h_c^\star$, $k$, $p$, and $c_\tau$ calibrated once on silicone oils, handles
-Newtonian and non-Newtonian samples alike. No per-chemistry retuning.
+The same code, thresholds, and calibration constants ($h_c^\star$, $k$, $p$, $\rho$, and $c_\tau$) apply to every
+sample. The output is $n$, $K$, the measured shear-rate window, and a status flag.
 
-<img src="docs/assets/pipeline.png" alt="Physics-constrained inference pipeline" width="100%">
+<img src="docs/assets/pipeline.png" alt="Inference pipeline from descent record to reported rheology" width="100%">
 
 ## Results at a glance
 
-<table>
-<tr>
-<td width="55%"><img src="docs/assets/calibration.png" alt="Collapse of normalized drag and predicted vs reference viscosity"></td>
-<td>
+### Calibration and validation on silicone oils
 
-**Universal gap physics.** Normalized drag profiles of 23 silicone standards collapse onto one master shape,
-so viscosity lives entirely in the amplitude $A$, and predicted viscosities follow the parity line across more
-than two orders of magnitude.
+Viscosity is recovered with a leave-one-oil-out mean absolute error of 5.8% on 23 hand-trimmed calibration descents
+and 10.4% on 74 unattended descents, whose endpoint is set by the contact detector alone.
 
-</td>
-</tr>
-<tr>
-<td width="55%"><img src="docs/assets/flow_curves.png" alt="Apparent viscosity versus shear rate for several material families"></td>
-<td>
+<img src="docs/assets/calibration.png" alt="Drag profiles, amplitude calibration, leave-one-oil-out prediction, error on autonomous descents, and operator time" width="100%">
 
-**From lubricants to gels.** Silicone stays Newtonian while PEG, Solagum, Sepineo, and Carbopol shear-thin
-progressively, all resolved by one calibrated model stack.
+### Non-Newtonian materials
 
-</td>
-</tr>
-</table>
+Poly(ethylene oxide) (PEO) solutions shear-thin moderately, Sepineo and Solagum gels strongly. Four of five Carbopol
+runs and the thermal pastes give gap-independent torque and are flagged, so their indices are apparent values. Over
+23 runs, viscosity agrees with single-point reference readings to a median ratio of 1.09.
 
-<img src="docs/assets/material_classes.png" alt="Newtonian lubricants, rheology modifiers and thermal interface materials" width="100%">
+<img src="docs/assets/nonnewtonian.png" alt="Flow index by two routes, flow curves, gap steepness, agreement with reference readings, and the PEO campaign" width="100%">
 
-### Where it sits
+### Comparison with an independent rotational rheometer
 
-<img src="docs/assets/method_landscape.png" alt="Viscosity range, output and error of automated viscometry methods" width="100%">
+Five PEO formulations were also measured on a TA Discovery HR-3 (40 mm 1° cone, 20 °C) by the Structural &
+Biophysical Core Facility, The Hospital for Sick Children (Toronto). The samples were prepared to the same recipes
+as the campaign batches and not drawn from them. Over the 12 matching AutoVisco runs, viscosity reads a median 19%
+high and *n* a median 0.04 low. *K* is the viscosity at 1 s⁻¹, near or below the low end of most windows, so it also
+carries the error in *n* and reads a median 37% high. A two-parameter correction for PEO, scored only on
+formulations left out of its fit, removes most of this bias:
 
-AutoVisco is the only automated method in this comparison that returns a full flow curve rather than a single
-viscosity value, which is exactly what a planner needs to optimize rheology itself.
+| Runs in agreement with the HR-3 | As measured | Corrected (held out) |
+| --- | --- | --- |
+| *K* within ±30% | 3 of 12 | 9 of 12 |
+| *n* within ±0.04 | 6 of 12 | 8 of 12 |
+
+The correction applies to aqueous PEO only. The campaign values in `data/` are uncorrected.
+
+<img src="docs/assets/validation.png" alt="HR-3 flow curves with AutoVisco windows, and parity of K and n before and after the held-out correction" width="100%">
+
+### Materials and methods side by side
+
+<img src="docs/assets/materials.png" alt="Repeat units of the tested materials, apparent viscosity versus shear rate, and comparison with other automated viscometry methods" width="100%">
 
 <img src="docs/assets/closed_loop.png" alt="AutoVisco as the measurement layer of a closed-loop formulation campaign" width="100%">
+
+## Scope and limitations
+
+- Each sample is characterized over 0.2–1 decade of shear rate, set by the 10–100% torque window and the 0.1 rpm
+  speed floor. *n* and *K* describe that window only and should not be extrapolated.
+- The calibrated range is 1–125 Pa·s.
+- Yield-stress and slipping samples are flagged, not characterized.
+- There is no temperature control yet (16.9–22.8 °C during the PEO campaign).
+- Dense suspensions whose particles are not small compared with the gap are outside the validated scope.
+- The independent rheometer comparison covers PEO solutions only.
 
 ---
 
@@ -145,7 +168,7 @@ pytest                                              # 102 tests, hardware tests 
 
 ```bash
 python examples/live_pipeline_demo.py data/06_materials/sepineo.csv
-jupyter lab analysis/figure8_material_rheology.ipynb
+python analysis/revision/revision_reanalysis.py
 ```
 
 **Run the platform (hardware + web interface)**
@@ -182,7 +205,7 @@ AutoVisco/
 │   ├── hardware/          CNC, pump (ESP32), and viscometer clients (64-bit host + 32-bit worker)
 │   ├── measurement/       Real-time drag feedback and confidence-weighted hit-point detection
 │   ├── analysis/          Regularized-hyperbola fitting and CSV loaders
-│   ├── rheology/          Calibration constants, flow-curve inference, live characterization engine
+│   ├── rheology/          Live calibration constants, flow-curve inference, characterization engine
 │   ├── discovery/         Torque-ladder RPM discovery for unknown samples
 │   ├── calibration/       Per-cell Z calibration store
 │   ├── run/               Experiment controller, settings, and export
@@ -191,8 +214,9 @@ AutoVisco/
 ├── config/                Deck and washing-station coordinates
 ├── firmware/esp32/        Washing-station firmware
 ├── data/                  All datasets behind the manuscript (CSV), see data/README.md
-├── analysis/              Notebook and core module reproducing the material rheology results
-├── figures/               Scripts that regenerate the vector figures
+├── analysis/revision/     Scripts and outputs behind every number, table and data figure of the article
+├── analysis/              Earlier notebook and core module for the material descents
+├── figures/               Scripts for the workflow and closed-loop schematics
 ├── examples/              Hardware-free demos
 ├── scripts/               Calibration utilities
 ├── tests/                 pytest suite
@@ -204,26 +228,50 @@ AutoVisco/
 Every dataset behind the manuscript is in [`data/`](data/README.md) as plain CSV, released under
 **CC BY 4.0**.
 
-| Folder | Contents | Used in |
+| Folder | Contents | Article |
 | --- | --- | --- |
-| [`01_manual_descent`](data/01_manual_descent) | Manual vs. automated descent, three silicone oils | Fig. 2B–D, Fig. 7K |
-| [`02_hitpoints`](data/02_hitpoints) | Contact (hit-point) heights per cell | Fig. 4B |
-| [`03_silicone_calibration`](data/03_silicone_calibration) | Calibration runs on silicone standards | Fig. 4, Fig. 7A–G |
-| [`04_reproducibility`](data/04_reproducibility) | Repeat runs at 12.5 and 37 kcP | Robustness tests |
-| [`05_time_series`](data/05_time_series) | Torque time series per height | Fig. 7 |
-| [`06_materials`](data/06_materials) | Silicone, PEG, Sepineo, Solagum, Carbopol, SYY, Sekisui B-41, HY-500 | Fig. 8, Fig. 9 |
-| [`07_reference_viscometry`](data/07_reference_viscometry) | Manual reference readings | Reference rheology |
-| [`08_analysis_outputs`](data/08_analysis_outputs) | Model comparison, bootstrap, leave-one-out, master curve | Fig. 4, Fig. 7H–J, Fig. S2 |
-| [`09_simulation`](data/09_simulation) | Lubrication-model torque vs. gap | Model validation |
+| [`01_manual_descent`](data/01_manual_descent) | Manual and autonomous descents of three silicone oils (manual traces used) | Fig. 2B–D |
+| [`02_hitpoints`](data/02_hitpoints) | Container-contact heights per cell | Fig. 3D, Table S2 |
+| [`03_silicone_calibration`](data/03_silicone_calibration) | Height-normalized calibration sweeps on silicone standards | Fig. 3B and 3F, Fig. 5A–C, Fig. S2, Fig. S8 |
+| [`04_reproducibility`](data/04_reproducibility) | Repeat runs at 12.5 and 37 Pa·s | Acquisition Performance and Reproducibility |
+| [`05_time_series`](data/05_time_series) | Torque versus time at each height | Table S2 (sampling and settling) |
+| [`06_materials`](data/06_materials) | Multi-speed descents of all material families, including 74 autonomous silicone descents | Fig. 3E, Fig. 5D–E, Fig. 6A–D, Fig. 7A–B, Table S5 |
+| [`07_reference_viscometry`](data/07_reference_viscometry) | Manual reference viscometry readings | Fig. 6D, Table S4 |
+| [`08_analysis_outputs`](data/08_analysis_outputs) | Model selection, parameters, bootstrap, leave-one-out, master curve ([some files superseded](data/README.md#superseded-files)) | Fig. 3C, Fig. S8 |
+| [`09_simulation`](data/09_simulation) | Lubrication-model torque versus gap | Not used; Fig. 3A is computed by the script |
+| [`10_peo_campaign`](data/10_peo_campaign) | Composition, *n*, *K* and temperature of the PEO formulations | Fig. 6E–F, Table S6 |
+| [`11_external_rheometer`](data/11_external_rheometer) | HR-3 flow sweeps of five PEO formulations at 20 °C | Table S7, Fig. S9 |
+| [`analysis/revision`](analysis/revision) | Scripts and their outputs, including the data-removal log, the HR-3 comparison and the corrected PEO values | Figs. 2B–D and 3–7, Figs. S5, S8 and S9, Tables S3–S7 |
 
 ## Reproducing the paper
 
-| Result | How |
+Three scripts recompute every number, table and data figure of the article from `data/`. Run them in this order from
+the repository root:
+
+```bash
+pip install -r requirements.txt
+python analysis/revision/revision_reanalysis.py
+python analysis/revision/revision_figures.py
+python analysis/revision/external_validation.py "" "" analysis/revision/figures
+```
+
+| Script | Produces |
 | --- | --- |
-| Material rheology (Fig. 8, Fig. 9A) | `analysis/figure8_material_rheology.ipynb` regenerates `rheology_pipeline_summary.csv` and the stress panels |
-| Manual descent (Fig. 2B–D) | `python figures/figure2_v2.py data/01_manual_descent/manual_vs_auto_drag.csv figures figures/inputs/Figure2A_manual_protocol_biorender.png` |
-| Workflow and pipeline (Fig. 3, Fig. 5) | `python figures/workflow_figures_v2.py figures` |
-| Method landscape and closed loop (Fig. 9) | `python figures/figure9_v2.py figures/inputs/Figure9_master_flowcurve_original.svg figures` |
+| `revision_reanalysis.py` | Calibration and validation, lubrication-integral fits, power-law parameters, data-removal log (`outputs/`) |
+| `revision_figures.py` | Figs. 2B–D and 3–7, Figs. S5 and S8 (`figures/`) |
+| `external_validation.py` | Rotational-rheometer comparison and PEO correction, Table S7 and Fig. S9 |
+| `toc_graphic.py` | Table-of-contents graphic |
+
+The published results were obtained with Python 3.11.9 and the exact package versions pinned in `requirements.txt`.
+
+**Earlier material.** `analysis/figure8_material_rheology.ipynb` and the scripts in `figures/` belong to the first
+version of the manuscript and use its figure numbers. The workflow and closed-loop schematics are now Figs. S4 and
+S7. For all other results, use `analysis/revision/`.
+
+**Calibration constants.** The control software keeps its own live constants
+(`src/viscometry/rheology/constants.py`: $h_c$ = 0.277 mm, $k$ = 0.30 % rpm⁻¹ mm (Pa·s)⁻¹). The article values come
+from the recalibration in `analysis/revision/`: $h_c^\star$ = 0.232 mm, with $k$ = 0.251 for the calibration set and
+0.188 for autonomous descents.
 
 ## Citation
 

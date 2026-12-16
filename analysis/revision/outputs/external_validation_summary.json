@@ -1,0 +1,45 @@
+{
+  "n_runs": 12,
+  "n_samples": 5,
+  "correction_all_data": {
+    "c": 1.194631441705745,
+    "dn": 0.04179992756851547
+  },
+  "correction_loso_range": {
+    "c": [
+      1.1759349036703945,
+      1.208997307981461
+    ],
+    "dn": [
+      0.02806108038242483,
+      0.05313803891527996
+    ]
+  },
+  "raw": {
+    "median_eta_ratio_centre": 1.194716792645937,
+    "runs_eta_centre_within_30pct": 8,
+    "median_worst_eta_error_in_window": 0.45554459981963613,
+    "median_abs_dn": 0.04179992756851547,
+    "runs_dn_within_0.04": 6,
+    "median_K_ratio": 1.365117586054954,
+    "runs_K_within_30pct": 3
+  },
+  "corrected_loso": {
+    "median_eta_ratio_centre": 1.0002857918724686,
+    "runs_eta_centre_within_30pct": 9,
+    "median_worst_eta_error_in_window": 0.29355224738853813,
+    "median_abs_dn": 0.026655050700516214,
+    "runs_dn_within_0.04": 8,
+    "median_K_ratio": 1.0680956927966194,
+    "runs_K_within_30pct": 9
+  },
+  "campaign_corrected_rows": 43,
+  "K_conc_slope_100k": {
+    "raw": 3.312402770583248,
+    "corrected": 3.4752098687438076
+  },
+  "K_conc_slope_600k": {
+    "raw": 3.046233824814109,
+    "corrected": 3.2182457757512695
+  }
+}

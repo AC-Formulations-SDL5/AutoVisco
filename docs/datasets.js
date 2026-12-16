@@ -2,10 +2,9 @@ window.AUTOVISCO_DATASETS = [
  {
   "folder": "01_manual_descent",
   "title": "Manual descent",
-  "desc": "Manual 13 µm descent of 60, 10 and 1 kcP silicone oils beside two automated trials.",
+  "desc": "Manual 13 µm descent of 60, 10 and 1 Pa·s silicone oils beside two automated trials.",
   "figs": [
-   "Fig. 2",
-   "Fig. 7K"
+   "Fig. 2B–D"
   ],
   "cat": "manual",
   "files": [
@@ -21,13 +20,14 @@ window.AUTOVISCO_DATASETS = [
   "title": "Contact heights",
   "desc": "Detected container-contact height for 18 cells across repeated runs.",
   "figs": [
-   "Fig. 4B"
+   "Fig. 3D",
+   "Table S2"
   ],
   "cat": "physics",
   "files": [
    {
     "name": "hitpoints.csv",
-    "size": 2446,
+    "size": 2390,
     "rows": 57
    }
   ]
@@ -35,46 +35,48 @@ window.AUTOVISCO_DATASETS = [
  {
   "folder": "03_silicone_calibration",
   "title": "Silicone calibration",
-  "desc": "Automated descents on 1–125 kcP silicone standards with live feedback diagnostics.",
+  "desc": "Automated descents on 1–125 Pa·s silicone standards with live feedback diagnostics.",
   "figs": [
-   "Fig. 4",
-   "Fig. 7"
+   "Fig. 3B, 3F",
+   "Fig. 5A–C",
+   "Fig. S2",
+   "Fig. S8"
   ],
   "cat": "calibration",
   "files": [
    {
     "name": "calibration_20260508_120336.csv",
-    "size": 98956,
+    "size": 98459,
     "rows": 497
    },
    {
     "name": "full_run_20260428.csv",
-    "size": 87480,
+    "size": 86146,
     "rows": 1334
    },
    {
     "name": "full_run_20260513_093259.csv",
-    "size": 121282,
+    "size": 120720,
     "rows": 562
    },
    {
     "name": "full_run_20260522_093534.csv",
-    "size": 154087,
+    "size": 153439,
     "rows": 648
    },
    {
     "name": "height_normalized.csv",
-    "size": 6025,
+    "size": 5993,
     "rows": 32
    },
    {
     "name": "silicone_10kcP_20260512_090217.csv",
-    "size": 97371,
+    "size": 96786,
     "rows": 585
    },
    {
     "name": "silicone_60kcP_20260511_085338.csv",
-    "size": 74237,
+    "size": 73774,
     "rows": 463
    }
   ]
@@ -82,25 +84,25 @@ window.AUTOVISCO_DATASETS = [
  {
   "folder": "04_reproducibility",
   "title": "Reproducibility",
-  "desc": "Repeat runs of one oil across cells and washing protocols.",
+  "desc": "Repeat runs at 12.5 and 37 Pa·s across cells and washing protocols.",
   "figs": [
-   "Robustness"
+   "Reproducibility"
   ],
   "cat": "calibration",
   "files": [
    {
     "name": "silicone_12p5kcP_brush_20260506_114319.csv",
-    "size": 75898,
-    "rows": 344
+    "size": 40794,
+    "rows": 174
    },
    {
     "name": "silicone_12p5kcP_row1_20260430_100842.csv",
-    "size": 43290,
+    "size": 43103,
     "rows": 187
    },
    {
     "name": "silicone_37kcP_20260525_091234.csv",
-    "size": 32837,
+    "size": 32683,
     "rows": 154
    }
   ]
@@ -110,18 +112,18 @@ window.AUTOVISCO_DATASETS = [
   "title": "Torque time series",
   "desc": "Torque versus time at each height for every silicone standard.",
   "figs": [
-   "Fig. 7"
+   "Table S2"
   ],
   "cat": "calibration",
   "files": [
    {
     "name": "torque_time_series_v2.csv",
-    "size": 106622,
+    "size": 105908,
     "rows": 714
    },
    {
     "name": "torque_time_series_v3.csv",
-    "size": 106780,
+    "size": 106066,
     "rows": 714
    }
   ]
@@ -129,76 +131,79 @@ window.AUTOVISCO_DATASETS = [
  {
   "folder": "06_materials",
   "title": "Material families",
-  "desc": "Multi-rpm descents for silicone, PEG, Sepineo, Solagum, Carbopol and three thermal interface materials, plus the rheology summary.",
+  "desc": "Multi-speed descents for silicone, PEO (files named peg), Sepineo, Solagum, Carbopol and three thermal interface materials, including 74 autonomous silicone descents.",
   "figs": [
-   "Fig. 8",
-   "Fig. 9"
+   "Fig. 3E",
+   "Fig. 5D–E",
+   "Fig. 6A–D",
+   "Fig. 7A–B",
+   "Table S5"
   ],
   "cat": "materials",
   "files": [
    {
     "name": "carbopol.csv",
-    "size": 45358,
+    "size": 44521,
     "rows": 837
    },
    {
     "name": "hy500.csv",
-    "size": 905,
+    "size": 883,
     "rows": 22
    },
    {
     "name": "peg.csv",
-    "size": 123454,
+    "size": 120777,
     "rows": 2677
    },
    {
     "name": "peg2.csv",
-    "size": 189048,
+    "size": 184996,
     "rows": 4053
    },
    {
     "name": "rheology_pipeline_summary.csv",
-    "size": 7580,
+    "size": 7516,
     "rows": 64
    },
    {
     "name": "sekisui_b41.csv",
-    "size": 2978,
+    "size": 2914,
     "rows": 64
    },
    {
     "name": "sepineo.csv",
-    "size": 85095,
+    "size": 83266,
     "rows": 1829
    },
    {
     "name": "sepineo2.csv",
-    "size": 95640,
+    "size": 93582,
     "rows": 2059
    },
    {
     "name": "silicone.csv",
-    "size": 98603,
+    "size": 95981,
     "rows": 2623
    },
    {
     "name": "solagum.csv",
-    "size": 32842,
+    "size": 32087,
     "rows": 755
    },
    {
     "name": "solagum2.csv",
-    "size": 80310,
+    "size": 78543,
     "rows": 1768
    },
    {
     "name": "syy.csv",
-    "size": 3673,
+    "size": 3581,
     "rows": 92
    },
    {
     "name": "tims.csv",
-    "size": 8014,
+    "size": 7837,
     "rows": 178
    }
   ]
@@ -208,13 +213,14 @@ window.AUTOVISCO_DATASETS = [
   "title": "Reference viscometry",
   "desc": "Manual reference readings: speed, shear rate, viscosity, torque and shear stress.",
   "figs": [
-   "Reference"
+   "Fig. 6D",
+   "Table S4"
   ],
   "cat": "materials",
   "files": [
    {
     "name": "manual_reference_readings.csv",
-    "size": 6417,
+    "size": 6297,
     "rows": 120
    }
   ]
@@ -222,227 +228,226 @@ window.AUTOVISCO_DATASETS = [
  {
   "folder": "08_analysis_outputs",
   "title": "Analysis outputs",
-  "desc": "Model selection, fitted parameters, bootstrap, leave-one-out validation and master curve.",
+  "desc": "Model selection, bootstrap and master curve. Some calibration files are superseded; see data/README.md.",
   "figs": [
-   "Fig. 4",
-   "Fig. 7",
-   "Fig. S2"
+   "Fig. 3C",
+   "Fig. S8"
   ],
   "cat": "physics",
   "files": [
    {
     "name": "amplitudes.csv",
-    "size": 2252,
+    "size": 2228,
     "rows": 24
    },
    {
     "name": "bootstrap_100kcp_regularized.csv",
-    "size": 266,
+    "size": 262,
     "rows": 4
    },
    {
     "name": "bootstrap_12.5kcp_regularized.csv",
-    "size": 263,
+    "size": 259,
     "rows": 4
    },
    {
     "name": "bootstrap_25kcp_gen_power.csv",
-    "size": 343,
+    "size": 338,
     "rows": 5
    },
    {
     "name": "bootstrap_45kcp_regularized.csv",
-    "size": 269,
+    "size": 265,
     "rows": 4
    },
    {
     "name": "bootstrap_5kcp_regularized.csv",
-    "size": 270,
+    "size": 266,
     "rows": 4
    },
    {
     "name": "bootstrap_70kcp_regularized.csv",
-    "size": 269,
+    "size": 265,
     "rows": 4
    },
    {
     "name": "bootstrap_8kcp_gen_power.csv",
-    "size": 347,
+    "size": 342,
     "rows": 5
    },
    {
     "name": "bootstrap_90kcp_gen_power.csv",
-    "size": 346,
+    "size": 341,
     "rows": 5
    },
    {
     "name": "loo_cv.csv",
-    "size": 2173,
+    "size": 2149,
     "rows": 24
    },
    {
     "name": "master_curve.csv",
-    "size": 1155,
+    "size": 1130,
     "rows": 25
    },
    {
     "name": "master_curve_hc_per_sample.csv",
-    "size": 911,
+    "size": 887,
     "rows": 24
    },
    {
     "name": "master_curve_model_comparison.csv",
-    "size": 355,
+    "size": 351,
     "rows": 4
    },
    {
     "name": "master_curve_params.csv",
-    "size": 312,
+    "size": 304,
     "rows": 8
    },
    {
     "name": "metrics_100kcp_regularized.csv",
-    "size": 200,
+    "size": 190,
     "rows": 10
    },
    {
     "name": "metrics_12.5kcp_regularized.csv",
-    "size": 202,
+    "size": 192,
     "rows": 10
    },
    {
     "name": "metrics_25kcp_gen_power.csv",
-    "size": 201,
+    "size": 191,
     "rows": 10
    },
    {
     "name": "metrics_45kcp_regularized.csv",
-    "size": 199,
+    "size": 189,
     "rows": 10
    },
    {
     "name": "metrics_5kcp_regularized.csv",
-    "size": 204,
+    "size": 194,
     "rows": 10
    },
    {
     "name": "metrics_70kcp_regularized.csv",
-    "size": 201,
+    "size": 191,
     "rows": 10
    },
    {
     "name": "metrics_8kcp_gen_power.csv",
-    "size": 205,
+    "size": 195,
     "rows": 10
    },
    {
     "name": "metrics_90kcp_gen_power.csv",
-    "size": 200,
+    "size": 190,
     "rows": 10
    },
    {
     "name": "model_comparison_100kcp.csv",
-    "size": 779,
+    "size": 774,
     "rows": 5
    },
    {
     "name": "model_comparison_12.5kcp.csv",
-    "size": 802,
+    "size": 797,
     "rows": 5
    },
    {
     "name": "model_comparison_25kcp.csv",
-    "size": 790,
+    "size": 785,
     "rows": 5
    },
    {
     "name": "model_comparison_45kcp.csv",
-    "size": 784,
+    "size": 779,
     "rows": 5
    },
    {
     "name": "model_comparison_5kcp.csv",
-    "size": 804,
+    "size": 799,
     "rows": 5
    },
    {
     "name": "model_comparison_70kcp.csv",
-    "size": 787,
+    "size": 782,
     "rows": 5
    },
    {
     "name": "model_comparison_8kcp.csv",
-    "size": 806,
+    "size": 801,
     "rows": 5
    },
    {
     "name": "model_comparison_90kcp.csv",
-    "size": 784,
+    "size": 779,
     "rows": 5
    },
    {
     "name": "nonnewtonian_predictions.csv",
-    "size": 4346,
+    "size": 4321,
     "rows": 25
    },
    {
     "name": "normalized_drag_summary.csv",
-    "size": 1519,
+    "size": 1495,
     "rows": 24
    },
    {
     "name": "params_100kcp_regularized.csv",
-    "size": 274,
+    "size": 270,
     "rows": 4
    },
    {
     "name": "params_12.5kcp_regularized.csv",
-    "size": 274,
+    "size": 270,
     "rows": 4
    },
    {
     "name": "params_25kcp_gen_power.csv",
-    "size": 356,
+    "size": 351,
     "rows": 5
    },
    {
     "name": "params_45kcp_regularized.csv",
-    "size": 273,
+    "size": 269,
     "rows": 4
    },
    {
     "name": "params_5kcp_regularized.csv",
-    "size": 279,
+    "size": 275,
     "rows": 4
    },
    {
     "name": "params_70kcp_regularized.csv",
-    "size": 274,
+    "size": 270,
     "rows": 4
    },
    {
     "name": "params_8kcp_gen_power.csv",
-    "size": 355,
+    "size": 350,
     "rows": 5
    },
    {
     "name": "params_90kcp_gen_power.csv",
-    "size": 357,
+    "size": 352,
     "rows": 5
    },
    {
     "name": "per_fluid_fits.csv",
-    "size": 9148,
+    "size": 9078,
     "rows": 70
    },
    {
     "name": "sweep_gen_power.csv",
-    "size": 5596,
+    "size": 5572,
     "rows": 24
    },
    {
     "name": "sweep_regularized.csv",
-    "size": 4815,
+    "size": 4791,
     "rows": 24
    }
   ]
@@ -452,14 +457,107 @@ window.AUTOVISCO_DATASETS = [
   "title": "Lubrication simulation",
   "desc": "Model torque versus gap from the lubrication-theory framework.",
   "figs": [
-   "Model"
+   "Not used in the article"
   ],
   "cat": "physics",
   "files": [
    {
     "name": "torque_vs_h.csv",
-    "size": 3201,
+    "size": 3136,
     "rows": 65
+   }
+  ]
+ },
+ {
+  "folder": "10_peo_campaign",
+  "title": "PEO formulation campaign",
+  "desc": "Composition, flow index n, consistency K and temperature of the poly(ethylene oxide) campaign. The article uses 60 measurements of 54 formulations.",
+  "figs": [
+   "Fig. 6E–F",
+   "Table S6"
+  ],
+  "cat": "materials",
+  "files": [
+   {
+    "name": "peo_formulations.csv",
+    "size": 27170,
+    "rows": 100
+   }
+  ]
+ },
+ {
+  "folder": "11_external_rheometer",
+  "title": "Independent rheometer",
+  "desc": "TA Discovery HR-3 flow sweeps (0.01–100 1/s, 20 °C) of five PEO formulations, measured by the Structural & Biophysical Core Facility, The Hospital for Sick Children.",
+  "figs": [
+   "Table S7",
+   "Fig. S9"
+  ],
+  "cat": "validation",
+  "files": [
+   {
+    "name": "hr3_flow_sweeps.csv",
+    "size": 1270,
+    "rows": 23
+   }
+  ]
+ },
+ {
+  "folder": "article_results",
+  "path": "analysis/revision/outputs",
+  "title": "Article results",
+  "desc": "Leave-one-oil-out calibration, autonomous descents, power-law parameters with confidence intervals, HR-3 comparison, corrected PEO values and the data-removal log.",
+  "figs": [
+   "Figs. 2–7",
+   "Figs. S5, S8, S9",
+   "Tables S3–S7"
+  ],
+  "cat": "validation",
+  "files": [
+   {
+    "name": "calibration_loo.csv",
+    "size": 1721,
+    "rows": 24
+   },
+   {
+    "name": "data_removal_log.csv",
+    "size": 308,
+    "rows": 9
+   },
+   {
+    "name": "external_validation_runs.csv",
+    "size": 1552,
+    "rows": 13
+   },
+   {
+    "name": "lubrication_vs_hyperbola.csv",
+    "size": 4191,
+    "rows": 24
+   },
+   {
+    "name": "nonnewtonian_flowcurve_points.csv",
+    "size": 23959,
+    "rows": 263
+   },
+   {
+    "name": "nonnewtonian_powerlaw.csv",
+    "size": 21918,
+    "rows": 58
+   },
+   {
+    "name": "peg_campaign.csv",
+    "size": 19927,
+    "rows": 61
+   },
+   {
+    "name": "peg_campaign_corrected.csv",
+    "size": 1816,
+    "rows": 61
+   },
+   {
+    "name": "silicone_automatic_descents.csv",
+    "size": 14207,
+    "rows": 75
    }
   ]
  }

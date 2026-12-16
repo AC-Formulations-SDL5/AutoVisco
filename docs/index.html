@@ -110,7 +110,7 @@ input[type=range]{width:100%;accent-color:var(--blue)}
 /* gallery */
 .gallery{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
 .gallery .figure:nth-child(1){grid-column:span 3}.gallery .figure:nth-child(2){grid-column:span 3}
-.gallery .figure:nth-child(3){grid-column:span 6}.gallery .figure:nth-child(4){grid-column:span 3}.gallery .figure:nth-child(5){grid-column:span 3}
+.gallery .figure:nth-child(3){grid-column:span 6}.gallery .figure:nth-child(4){grid-column:span 3}.gallery .figure:nth-child(5){grid-column:span 3}.gallery .figure:nth-child(6){grid-column:span 6}
 /* data */
 .toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:22px}
 .search{flex:1 1 100%;min-width:240px;display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:10px 18px;box-shadow:var(--shadow)}
@@ -190,18 +190,18 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between}
   <div class="wrap">
     <span class="eyebrow"><span class="dot"></span>Acceleration Consortium · Self-Driving Lab for Formulations</span>
     <h1>Rheology, <span class="grad">decoded by physics</span>.</h1>
-    <p class="lead">AutoVisco brings autonomous rheometry to self-driving laboratories, from free-flowing liquids to gels and stiff pastes. It reads the torque signal of a descending cone, constrains it with lubrication theory, and returns a full flow curve, τ = Kγ̇<sup>n</sup>, with no operator setting the gap.</p>
+    <p class="lead">AutoVisco brings autonomous rheometry to self-driving laboratories, from free-flowing liquids to gels and stiff pastes. It reads the torque signal of a descending cone, constrains it with lubrication theory, and returns a power law, τ = Kγ̇<sup>n</sup>, over the measured shear-rate window, or a flag when the sample slips or yields. No operator sets the gap.</p>
     <div class="ctas">
       <a class="btn primary" href="#data"><span class="ms">dataset</span>Explore the data</a>
       <a class="btn" id="gh2"><span class="ms">code</span>Get the code</a>
       <a class="btn" href="#playground"><span class="ms">science</span>Try the physics</a>
     </div>
     <div class="stats">
-      <div class="stat"><b>3.4%</b><span>mean absolute error on Newtonian standards</span></div>
-      <div class="stat"><b>95.7%</b><span>of calibration samples within ±10%</span></div>
-      <div class="stat"><b>1.00→0.39</b><span>flow index, Newtonian to strongly shear-thinning</span></div>
-      <div class="stat"><b>4.7×</b><span>faster than manual characterization and washing</span></div>
-      <div class="stat"><b>&lt;20 min</b><span>hands-on time for an 18-sample run</span></div>
+      <div class="stat"><b>5.8%</b><span>mean absolute error on 23 silicone standards, leave-one-oil-out</span></div>
+      <div class="stat"><b>10.4%</b><span>mean absolute error on 74 unattended descents</span></div>
+      <div class="stat"><b>0.16–0.84</b><span>flow index n across five non-Newtonian families</span></div>
+      <div class="stat"><b>54</b><span>PEO formulations measured without an operator</span></div>
+      <div class="stat"><b>≈20 min</b><span>hands-on time for an 18-sample run</span></div>
     </div>
   </div>
 </div>
@@ -210,11 +210,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between}
   <div class="wrap">
     <div class="kicker reveal"><span class="ms">lightbulb</span>Motivation</div>
     <h2 class="reveal">Self-driving labs can decide. They still cannot feel how a formulation flows.</h2>
-    <p class="sub reveal">Planners propose candidates in seconds, but rheology is still measured by hand. Existing automated viscometers act as proxies and return one Newtonian number, which hides exactly the shear-thinning and structure-forming behaviour that formulators care about.</p>
+    <p class="sub reveal">Planners propose candidates in seconds, but rheology is still measured by hand. Most automated methods are proxies that return one largely Newtonian number, which hides the shear-thinning and structure-forming behaviour that formulators care about.</p>
     <div class="grid3">
       <div class="card reveal"><div class="badge b1"><span class="ms">psychology</span></div><h3>The planner is ready</h3><p>Bayesian optimization and active learning already outperform grid and random search. Decision-making is rarely the bottleneck.</p></div>
-      <div class="card reveal"><div class="badge b2"><span class="ms">water_drop</span></div><h3>Characterization lags</h3><p>Pipetting and camera proxies report a single viscosity per fluid. None recover a non-Newtonian constitutive curve autonomously.</p></div>
-      <div class="card reveal"><div class="badge b3"><span class="ms">cyclone</span></div><h3>AutoVisco fills the gap</h3><p>Automated rotational rheometry over 1–125,000 cP that returns a calibrated flow curve and rheological class from one universal calibration.</p></div>
+      <div class="card reveal"><div class="badge b2"><span class="ms">water_drop</span></div><h3>Characterization lags</h3><p>Pipetting and camera proxies report a single viscosity per fluid, and microfluidic viscometers suit pumpable, particle-free liquids rather than gels and pastes.</p></div>
+      <div class="card reveal"><div class="badge b3"><span class="ms">cyclone</span></div><h3>AutoVisco measures the flow</h3><p>Automated rotational rheometry, calibrated over 1–125 Pa·s, that returns n, K, the measured window and a slip or yield flag.</p></div>
     </div>
   </div>
 </section>
@@ -231,12 +231,13 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between}
         <div class="eq reveal" data-tex="H(r) = h + r\tan\alpha"></div>
         <div class="eqlabel reveal"><span class="ms">rotate_right</span>Torque across parallel-plate, transition and cone-and-plate regimes</div>
         <div class="eq reveal" data-tex="T = 2\pi\mu\omega\int_{0}^{R}\frac{r^{3}}{H(r)}\,dr"></div>
-        <div class="eqlabel reveal"><span class="ms">tune</span>Regularized drag model: A carries viscosity, h<sub>c</sub> absorbs backlash and gap-zero error</div>
+        <div class="eqlabel reveal"><span class="ms">tune</span><span>Regularized drag model: A carries the viscosity of a Newtonian sample, h<sub>c</sub> absorbs non-ideal geometry</span></div>
         <div class="eq reveal" data-tex="D(h)=\frac{T_{\%}}{\Omega}=\frac{A}{h+h_c}+B"></div>
-        <div class="eqlabel reveal"><span class="ms">show_chart</span>Multi-speed descents give the constitutive law</div>
-        <div class="eq reveal" data-tex="A(\dot\gamma)=A_0\,\dot\gamma^{\,n-1}\quad\Rightarrow\quad \tau = K\dot\gamma^{\,n}"></div>
+        <div class="eqlabel reveal"><span class="ms">show_chart</span>Power-law fluid: at a fixed height, torque scales as speed to the power n, whatever the gap</div>
+        <div class="eq reveal" data-tex="\ln T_{\%}(\Omega,z)=a_z+n\ln\Omega,\qquad \tau = K\dot\gamma^{\,n}"></div>
       </div>
     </div>
+    <div class="figure reveal" data-full="assets/physics.png" style="margin-top:28px"><img src="assets/physics.png" alt="Cone-plate gap and shear rate, velocity profiles for viscous flow, wall slip and yielded plug, and torque versus speed at fixed heights" loading="lazy"><div class="cap">In viscous flow, torque rises as the gap closes. Torque that ignores the gap is the signature of wall slip or yield, and the run is flagged.</div></div>
   </div>
 </section>
 
@@ -244,7 +245,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between}
   <div class="wrap">
     <div class="kicker reveal"><span class="ms">science</span>Interactive</div>
     <h2 class="reveal">Physics playground</h2>
-    <p class="sub reveal">Move the sliders to see how the drag model and the power law behave. These are the same functional forms the pipeline fits to every descent.</p>
+    <p class="sub reveal">Move the sliders to see how the drag model and the power law behave. These are the functional forms used in the analysis. The non-Newtonian presets are measured samples, and each power law holds only over the window in which it was measured.</p>
     <div class="play">
       <div class="panel reveal">
         <h3><span class="ms" style="color:var(--blue)">south</span>Drag during descent</h3>
@@ -269,12 +270,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between}
 <section id="pipeline" class="alt">
   <div class="wrap">
     <div class="kicker reveal"><span class="ms">account_tree</span>Autonomy</div>
-    <h2 class="reveal">From a raw descent to a rheological class, with no operator.</h2>
-    <p class="sub reveal">A physics-constrained feedback layer stops each descent at contact, the analysis chain turns drag into a flow curve, and washing runs while the stage travels to the next cell.</p>
+    <h2 class="reveal">From a raw descent to n, K and a flag, with no operator.</h2>
+    <p class="sub reveal">A physics-constrained feedback layer stops each descent at contact, the analysis chain turns the torque record into rheology, and washing runs while the stage travels to the next cell.</p>
     <div class="seg reveal" role="tablist">
       <button class="on" data-img="assets/workflow.png" data-cap="Closed-loop workflow: calibration, incremental Z-descent, confidence-weighted hit detection, evaluation, and concurrent washing."><span class="ms">sync</span>Workflow</button>
-      <button data-img="assets/pipeline.png" data-cap="One inference chain for every chemistry. h_c*, k, p and c_τ are calibrated once on silicone oils."><span class="ms">hub</span>Inference</button>
-      <button data-img="assets/descent_signatures.png" data-cap="The observation behind the platform: torque, drag and viscosity signatures separate by viscosity during descent."><span class="ms">insights</span>Descent signal</button>
+      <button data-img="assets/pipeline.png" data-cap="One inference chain for every material. h_c*, k, p and ρ are calibrated once on silicone oils; c_τ follows from geometry."><span class="ms">hub</span>Inference</button>
+      <button data-img="assets/descent.png" data-cap="The observation behind the platform: normalized at contact, manual descents of three oils spanning a 60-fold viscosity range follow the ideal cone–plate curve."><span class="ms">insights</span>Descent signal</button>
       <button data-img="assets/platform.png" data-cap="Hardware: Cartesian motion stage, cone-shaped torquemeter, 18-cell deck, and magnetically driven washing station."><span class="ms">precision_manufacturing</span>Hardware</button>
     </div>
     <div class="figure reveal" id="pipeFig" data-full="assets/workflow.png"><img id="pipeImg" src="assets/workflow.png" alt="Pipeline figure"></div>
@@ -285,15 +286,17 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between}
 <section id="results">
   <div class="wrap">
     <div class="kicker reveal"><span class="ms">monitoring</span>Results</div>
-    <h2 class="reveal">One calibration, every chemistry.</h2>
-    <p class="sub reveal">Calibrated once on silicone oils, the same model stack resolves lubricants, rheology modifiers and thermal interface materials, and places AutoVisco as the constitutive measurement layer for closed-loop discovery.</p>
+    <h2 class="reveal">One calibration, no retuning.</h2>
+    <p class="sub reveal">Calibrated once on silicone oils, the same analysis runs on polymer solutions, gels and thermal pastes. Results are compared with single-point references and, for PEO, an independent rotational rheometer.</p>
     <div class="gallery">
-      <div class="figure reveal" data-full="assets/calibration.png"><img src="assets/calibration.png" alt="Collapse of normalized drag and predicted versus reference viscosity" loading="lazy"><div class="cap">Normalized drag collapses onto one master shape; predictions track the parity line over two decades.</div></div>
-      <div class="figure reveal" data-full="assets/flow_curves.png"><img src="assets/flow_curves.png" alt="Apparent viscosity versus shear rate" loading="lazy"><div class="cap">Silicone stays Newtonian while PEG, Solagum, Sepineo and Carbopol shear-thin progressively.</div></div>
-      <div class="figure reveal" data-full="assets/material_classes.png"><img src="assets/material_classes.png" alt="Material classes" loading="lazy"><div class="cap">Lubricants, rheology modifiers and thermal interface materials through one autonomous workflow.</div></div>
-      <div class="figure reveal" data-full="assets/method_landscape.png"><img src="assets/method_landscape.png" alt="Automated viscometry landscape" loading="lazy"><div class="cap">The only automated method here that returns a flow curve rather than a single value.</div></div>
+      <div class="figure reveal" data-full="assets/calibration.png"><img src="assets/calibration.png" alt="Calibration and validation on silicone standards" loading="lazy"><div class="cap">Silicone oils, 1–125 Pa·s: 5.8% mean absolute error leave-one-oil-out, and 10.4% on 74 unattended descents.</div></div>
+      <div class="figure reveal" data-full="assets/nonnewtonian.png"><img src="assets/nonnewtonian.png" alt="Non-Newtonian results and the PEO campaign" loading="lazy"><div class="cap">PEO shear-thins moderately, Sepineo and Solagum strongly. Open symbols in C are flagged for slip or yield. Viscosity agrees with single-point references to a median ratio of 1.09.</div></div>
+      <div class="figure reveal" data-full="assets/validation.png"><img src="assets/validation.png" alt="HR-3 flow curves with AutoVisco windows, and parity of K and n" loading="lazy"><div class="cap">Against an independent rotational rheometer (TA Discovery HR-3), five PEO solutions read a median 19% high in viscosity and 0.04 low in n. A two-parameter correction, scored on held-out formulations, brings 9 of 12 runs within ±30% in K, against 3 of 12 before.</div></div>
+      <div class="figure reveal" data-full="assets/materials.png"><img src="assets/materials.png" alt="Tested materials, viscosity map and method comparison" loading="lazy"><div class="cap">The tested materials, the viscosity and shear rates measured for each, and a comparison with other automated methods. Asterisks mark apparent values.</div></div>
+      <div class="figure reveal" data-full="assets/lubrication.png"><img src="assets/lubrication.png" alt="Lubrication framework and gap dependence of torque" loading="lazy"><div class="cap">Lubrication theory predicts how torque depends on the gap at each n. A response flatter than predicted points to slip or yield.</div></div>
       <div class="figure reveal" data-full="assets/closed_loop.png"><img src="assets/closed_loop.png" alt="Closed-loop formulation campaign" loading="lazy"><div class="cap">AutoVisco as the measurement layer of a self-driving formulation loop.</div></div>
     </div>
+    <div class="note"><span class="ms">info</span><div><b>Scope.</b> Each sample is characterized over 0.2–1 decade of shear rate, set by the torque range and the 0.1 rpm speed floor, so n and K should not be extrapolated beyond that window. Yield-stress and slipping samples are flagged, not characterized. Temperature is not controlled, and the independent rheometer comparison covers PEO solutions only.</div></div>
   </div>
 </section>
 
@@ -301,9 +304,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between}
   <div class="wrap">
     <div class="kicker reveal"><span class="ms">dataset</span>Data availability</div>
     <h2 class="reveal">Every dataset behind the paper, as plain CSV.</h2>
-    <p class="sub reveal">Raw descents, calibration runs, material measurements and analysis outputs, organized by manuscript figure and released under CC BY 4.0.</p>
+    <p class="sub reveal">Raw descents, calibration runs, material measurements, the PEO campaign, independent rheometer sweeps and the article results, organized by figure and released under CC BY 4.0.</p>
     <div class="toolbar reveal">
-      <div class="search"><span class="ms">search</span><input id="q" type="search" placeholder="Search datasets, files or figures (e.g. Sepineo, Fig. 7)" aria-label="Search datasets"></div>
+      <div class="search"><span class="ms">search</span><input id="q" type="search" placeholder="Search datasets, files or figures (e.g. Sepineo, Table S7)" aria-label="Search datasets"></div>
       <div class="chips" id="cats" style="flex:1"></div>
       <a class="btn primary" id="zip"><span class="ms">download</span>Download all</a>
     </div>
@@ -326,8 +329,11 @@ pip install -e ".[analysis,dev]"
 pytest</pre></div>
         <p class="cap">Install the package and run the test suite (hardware tests are skipped automatically).</p>
         <div class="codecard reveal" style="margin-top:18px"><button class="copy" data-copy="c2"><span class="ms">content_copy</span>Copy</button>
-<pre id="c2"># Reproduce the material rheology (Fig. 8)
-jupyter lab analysis/figure8_material_rheology.ipynb
+<pre id="c2"># Reproduce every number, table and data figure
+pip install -r requirements.txt
+python analysis/revision/revision_reanalysis.py
+python analysis/revision/revision_figures.py
+python analysis/revision/external_validation.py "" "" analysis/revision/figures
 
 # Live characterization engine on a dataset
 python examples/live_pipeline_demo.py data/06_materials/sepineo.csv
@@ -348,8 +354,8 @@ AutoVisco/<br>
 ├─ web/ <span>dashboard templates and assets</span><br>
 ├─ config/ · firmware/esp32/<br>
 ├─ data/ <span>all CSV datasets</span><br>
-├─ analysis/ <span>reproduction notebook</span><br>
-├─ figures/ <span>vector figure scripts</span><br>
+├─ analysis/revision/ <span>article scripts and outputs</span><br>
+├─ figures/ <span>schematic scripts</span><br>
 ├─ examples/ · scripts/ · tests/<br>
 └─ docs/ <span>this website</span>
       </div>
@@ -549,7 +555,7 @@ function drawFlow() {
   x.restore();
 }
 const sup = d => String(d).replace("-", "⁻").replace(/\d/g, c => "⁰¹²³⁴⁵⁶⁷⁸⁹"[c]);
-const presets = [["Silicone", 30, 1.0], ["PEG", 13.9, 0.82], ["Sepineo", 18.8, 0.69], ["Carbopol", 13.8, 0.39], ["HY-500", 45, 1.4]];
+const presets = [["Silicone", 30, 1.0], ["PEO 300K, 10%", 14.6, 0.84], ["Solagum 1%", 17.5, 0.38], ["Sepineo 1%", 34.7, 0.30]];
 presets.forEach(([nm, K, n]) => { const b = document.createElement("button"); b.className = "chipf"; b.textContent = nm; b.onclick = () => { $("#sK").value = K; $("#sN").value = n; drawFlow(); $$("#presets .chipf").forEach(c => c.classList.toggle("on", c === b)); }; $("#presets").append(b); });
 ["sA", "sH", "sB"].forEach(id => $("#" + id).addEventListener("input", drawDrag));
 ["sK", "sN"].forEach(id => $("#" + id).addEventListener("input", () => { $$("#presets .chipf").forEach(c => c.classList.remove("on")); drawFlow(); }));
@@ -558,8 +564,8 @@ addEventListener("resize", drawAll); drawAll();
 
 // ---------- data catalogue ----------
 const DS = window.AUTOVISCO_DATASETS || [];
-const CATS = { all: ["All", "apps"], manual: ["Manual", "front_hand"], calibration: ["Calibration", "tune"], materials: ["Materials", "science"], physics: ["Physics & analysis", "functions"] };
-const ICON = { manual: ["front_hand", "b4"], calibration: ["tune", "b1"], materials: ["science", "b3"], physics: ["functions", "b5"] };
+const CATS = { all: ["All", "apps"], manual: ["Manual", "front_hand"], calibration: ["Calibration", "tune"], materials: ["Materials", "science"], physics: ["Physics & analysis", "functions"], validation: ["Validation & results", "verified"] };
+const ICON = { manual: ["front_hand", "b4"], calibration: ["tune", "b1"], materials: ["science", "b3"], physics: ["functions", "b5"], validation: ["verified", "b2"] };
 let cat = "all";
 Object.entries(CATS).forEach(([k, [label, ic]]) => { const b = document.createElement("button"); b.className = "chipf" + (k === "all" ? " on" : ""); b.innerHTML = `<span class="ms" style="font-size:18px">${ic}</span> ${label}`; b.onclick = () => { cat = k; $$("#cats .chipf").forEach(c => c.classList.toggle("on", c === b)); render(); }; $("#cats").append(b); });
 const kb = n => n > 1e6 ? (n / 1e6).toFixed(1) + " MB" : Math.max(1, Math.round(n / 1024)) + " KB";
@@ -567,13 +573,14 @@ function render() {
   const q = $("#q").value.trim().toLowerCase(); const box = $("#ds"); box.innerHTML = "";
   DS.filter(d => cat === "all" || d.cat === cat).forEach(d => {
     const hay = (d.title + " " + d.desc + " " + d.folder + " " + d.figs.join(" ")).toLowerCase();
+    const path = d.path || `data/${d.folder}`;
     const files = d.files.filter(f => !q || hay.includes(q) || f.name.toLowerCase().includes(q));
     if (q && !files.length) return;
     const [ic, cl] = ICON[d.cat]; const el = document.createElement("article"); el.className = "ds";
-    el.innerHTML = `<header><div class="badge ${cl}"><span class="ms">${ic}</span></div><div><h3>${d.title}</h3><div class="path">data/${d.folder}/</div></div></header>
+    el.innerHTML = `<header><div class="badge ${cl}"><span class="ms">${ic}</span></div><div><h3>${d.title}</h3><div class="path">${path}/</div></div></header>
       <p>${d.desc}</p><div class="tags">${d.figs.map(f => `<span class="tag">${f}</span>`).join("")}<span class="tag">${d.files.length} file${d.files.length > 1 ? "s" : ""}</span></div>
-      <ul class="files">${files.map(f => `<li><span class="ms" style="font-size:18px;color:var(--muted)">table</span><span class="fn" title="${f.name}">${f.name}</span><span class="meta">${f.rows.toLocaleString()} rows · ${kb(f.size)}</span><a href="${RAW}/data/${d.folder}/${encodeURIComponent(f.name)}" download title="Download ${f.name}" aria-label="Download ${f.name}"><span class="ms" style="font-size:18px">download</span></a></li>`).join("")}</ul>
-      <div class="actions"><a href="${GH}/tree/${BRANCH}/data/${d.folder}"><span class="ms" style="font-size:18px">folder_open</span>Browse on GitHub</a></div>`;
+      <ul class="files">${files.map(f => `<li><span class="ms" style="font-size:18px;color:var(--muted)">table</span><span class="fn" title="${f.name}">${f.name}</span><span class="meta">${f.rows.toLocaleString()} rows · ${kb(f.size)}</span><a href="${RAW}/${path}/${encodeURIComponent(f.name)}" download title="Download ${f.name}" aria-label="Download ${f.name}"><span class="ms" style="font-size:18px">download</span></a></li>`).join("")}</ul>
+      <div class="actions"><a href="${GH}/tree/${BRANCH}/${path}"><span class="ms" style="font-size:18px">folder_open</span>Browse on GitHub</a></div>`;
     box.append(el);
   });
   if (!box.children.length) box.innerHTML = `<p class="sub">No datasets match “${q}”.</p>`;
