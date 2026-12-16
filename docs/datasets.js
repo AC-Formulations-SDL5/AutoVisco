@@ -497,7 +497,7 @@ window.AUTOVISCO_DATASETS = [
   "files": [
    {
     "name": "hr3_flow_sweeps.csv",
-    "size": 1270,
+    "size": 1248,
     "rows": 23
    }
   ]
