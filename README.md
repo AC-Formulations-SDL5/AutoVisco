@@ -9,6 +9,7 @@
 [![Website](https://img.shields.io/badge/website-AutoVisco-1a73e8?style=for-the-badge&logo=googlechrome&logoColor=white)](https://ac-formulations-sdl5.github.io/AutoVisco/)
 [![Code: MIT](https://img.shields.io/badge/code-MIT-34a853?style=for-the-badge)](LICENSE)
 [![Data: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-fbbc05?style=for-the-badge)](data/LICENSE.md)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25302600-1a73e8?style=for-the-badge)](https://doi.org/10.5281/zenodo.25302600)
 [![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-4285f4?style=for-the-badge&logo=python&logoColor=white)](pyproject.toml)
 
 [Website](https://ac-formulations-sdl5.github.io/AutoVisco/) ·
@@ -288,6 +289,8 @@ If you use AutoVisco, its data, or its code, please cite:
   note    = {Submitted}
 }
 ```
+
+The version used in the article (v1.0.0) is archived on Zenodo: [doi.org/10.5281/zenodo.25302600](https://doi.org/10.5281/zenodo.25302600).
 
 ## Team
 

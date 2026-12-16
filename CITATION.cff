@@ -3,6 +3,9 @@ message: "If you use this software or data, please cite the article below."
 title: "AutoVisco: physics-informed autonomous rheometry"
 type: software
 license: MIT
+version: 1.0.0
+date-released: 2026-12-16
+doi: 10.5281/zenodo.25302600
 repository-code: "https://github.com/AC-Formulations-SDL5/AutoVisco"
 url: "https://ac-formulations-sdl5.github.io/AutoVisco/"
 authors:
