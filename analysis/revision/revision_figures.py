@@ -1,4 +1,4 @@
-"""Figures for the revised AutoVisco manuscript (Figs. 2B-D, 3-7, S5 and S8).
+"""Figures for the revised AutoVisco manuscript (Figs. 2B-D, 3-7, S2, S5 and S8).
 
 Every panel is computed from the public data release through revision_reanalysis.py; run that script
 first. Usage: python analysis/revision/revision_figures.py [repo root] [output dir] [figure dir]
@@ -927,6 +927,24 @@ def figure_s5():
     save(fig, "Figure_S5")
 
 
+def figure_s2():
+    """Each calibration sweep divided by its own maximum drag, against the height above the endpoint."""
+    fig, ax = plt.subplots(figsize=(3.5, 2.7), layout="constrained")
+    sm = mpl.cm.ScalarMappable(norm=mu_norm, cmap=CMAP)
+    at = []
+    for s in cal:
+        y = s["D"] / s["D"].max()
+        ax.plot(s["h"], y, "-", lw=0.9, color=sm.to_rgba(s["mu_ref"] / 1000))
+        if s["h"].max() >= 0.2:
+            at.append(np.interp(0.2, s["h"], y))
+    ax.text(0.97, 0.95, f"{len(cal)} oils, 1\u2013125 Pa s\nat h = 0.2 mm: {np.mean(at):.2f} \u00b1 {np.std(at, ddof=1):.2f} (SD)",
+            transform=ax.transAxes, ha="right", va="top", fontsize=7)
+    ax.set_xlabel("Height above endpoint h (mm)")
+    ax.set_ylabel(r"$D / D_{max}$")
+    fig.colorbar(sm, ax=ax, label=r"$\mu_{ref}$ (Pa s)")
+    save(fig, "Figure_S2")
+
+
 if __name__ == "__main__":
     figure2()
     figure3()
@@ -936,4 +954,5 @@ if __name__ == "__main__":
     figure7()
     figure_s8()
     figure_s5()
+    figure_s2()
     print("figures written to", FIG)

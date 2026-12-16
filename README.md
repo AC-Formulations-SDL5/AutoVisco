@@ -241,7 +241,7 @@ Every dataset behind the manuscript is in [`data/`](data/README.md) as plain CSV
 | [`09_simulation`](data/09_simulation) | Lubrication-model torque versus gap | Not used; Fig. 3A is computed by the script |
 | [`10_peo_campaign`](data/10_peo_campaign) | Composition, *n*, *K* and temperature of the PEO formulations | Fig. 6E–F, Table S6 |
 | [`11_external_rheometer`](data/11_external_rheometer) | HR-3 flow sweeps of five PEO formulations at 20 °C | Table S7, Fig. S9 |
-| [`analysis/revision`](analysis/revision) | Scripts and their outputs, including the data-removal log, the HR-3 comparison and the corrected PEO values | Figs. 2B–D and 3–7, Figs. S5, S8 and S9, Tables S3–S7 |
+| [`analysis/revision`](analysis/revision) | Scripts and their outputs, including the data-removal log, the HR-3 comparison and the corrected PEO values | Figs. 2B–D and 3–7, Figs. S2, S5, S8 and S9, Tables S3–S7 |
 
 ## Reproducing the paper
 
@@ -258,7 +258,7 @@ python analysis/revision/external_validation.py "" "" analysis/revision/figures
 | Script | Produces |
 | --- | --- |
 | `revision_reanalysis.py` | Calibration and validation, lubrication-integral fits, power-law parameters, data-removal log (`outputs/`) |
-| `revision_figures.py` | Figs. 2B–D and 3–7, Figs. S5 and S8 (`figures/`) |
+| `revision_figures.py` | Figs. 2B–D and 3–7, Figs. S2, S5 and S8 (`figures/`) |
 | `external_validation.py` | Rotational-rheometer comparison and PEO correction, Table S7 and Fig. S9 |
 | `toc_graphic.py` | Table-of-contents graphic |
 

@@ -509,7 +509,7 @@ window.AUTOVISCO_DATASETS = [
   "desc": "Leave-one-oil-out calibration, autonomous descents, power-law parameters with confidence intervals, HR-3 comparison, corrected PEO values and the data-removal log.",
   "figs": [
    "Figs. 2–7",
-   "Figs. S5, S8, S9",
+   "Figs. S2, S5, S8, S9",
    "Tables S3–S7"
   ],
   "cat": "validation",
