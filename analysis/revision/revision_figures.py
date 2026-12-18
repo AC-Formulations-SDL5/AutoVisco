@@ -251,7 +251,7 @@ def figure3():
                 elinewidth=0.8, capsize=2, label=f"silicone (N = {len(S1)})")
     d = nn[nn.n_fixed_height.notna() & nn.S_median.notna() & (nn.n_speeds >= 3)]
     for fam, g in d.groupby("family"):
-        ax.plot(g.n_fixed_height, g.S_median, "o", ms=3.5, color=FAM[fam], label=fam)
+        ax.plot(g.n_fixed_height, g.S_median, "o", ms=3.5, color=FAM[fam], label=f"{fam} (N = {len(g)})")
     ax.set_xlabel("Flow index n (Eq. 14)")
     ax.set_ylabel("Gap steepness S")
     ax.set_ylim(0.9, 2.05)
@@ -738,7 +738,7 @@ def draw_structures(ax, nrange):
 
     cols = [("Silicone oil", "PDMS", "linear\nchain", "0.4", pdms, 3.0, 0.0),
             ("PEO", "2–600 kg mol$^{-1}$", "linear,\nentangled", FAM["PEO"], peo, 4 * c, 0.0),
-            ("Sepineo 600", "AM–AMPS-Na copolymer", "polyelectrolyte\ncopolymer", FAM["Sepineo"], sepineo, 8.4, 0.0),
+            ("Sepineo P 600", "AM–AMPS-Na copolymer", "polyelectrolyte\ncopolymer", FAM["Sepineo"], sepineo, 8.4, 0.0),
             ("Solagum SF 306", "xanthan + acacia gum", "branched\npolysaccharide", FAM["Solagum"], xanthan, 7.2, 1.45),
             ("Carbopol 980", "crosslinked PAA", "crosslinked\nmicrogel", FAM["Carbopol"], carbopol, 3.6, 0.2),
             ("Thermal pastes", "SYY, B-41, HY-500", "particle-filled\npaste", FAM["SYY"], tim, 5.0, 0.0)]
@@ -789,7 +789,7 @@ def figure7():
         handles.append(plt.Line2D([], [], marker="o", ms=3.5, color=FAM[fam], lw=1.1, label=f"{fam} (n = {rng})"))
     handles.append(plt.Line2D([], [], color="0.3", ls=(0, (3, 1.5)), lw=1.1, label="flagged: slip / yield"))
     nr = {"Silicone oil": "n = 1", "Thermal pastes": "n = 0.16–0.46*"}
-    for fam, key in (("PEO", "PEO"), ("Sepineo", "Sepineo 600"), ("Solagum", "Solagum SF 306"), ("Carbopol", "Carbopol 980")):
+    for fam, key in (("PEO", "PEO"), ("Sepineo", "Sepineo P 600"), ("Solagum", "Solagum SF 306"), ("Carbopol", "Carbopol 980")):
         nf = d.n_fixed_height[d.family == fam]
         nr[key] = f"n = {nf.min():.2f}–{nf.max():.2f}" + ("*" if fam == "Carbopol" else "")
     draw_structures(axS, nr)
